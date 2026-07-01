@@ -1,0 +1,389 @@
+/* ============================================
+   Design tokens
+   ============================================ */
+:root {
+  --seal-teal: #0f6e5c;
+  --seal-teal-dark: #0a4f42;
+  --seal-cream: #faf6ec;
+  --seal-sand: #f0e9d8;
+  --seal-mist: #d8e8e4;
+  --seal-ink: #1c2b28;
+  --seal-slate: #5c6b68;
+  --seal-coral: #e2694b;
+  --seal-error: #c23b3b;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-panel: 0 20px 40px -24px rgba(15, 43, 38, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--seal-ink);
+  background: var(--seal-cream);
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(15, 110, 92, 0.08), transparent 45%),
+    radial-gradient(
+      circle at 100% 20%,
+      rgba(226, 105, 75, 0.07),
+      transparent 40%
+    );
+  min-height: 100vh;
+}
+
+.portal-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.portal-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(28, 43, 40, 0.1);
+  margin-bottom: 28px;
+}
+
+.header-mark {
+  flex-shrink: 0;
+  display: flex;
+}
+
+.header-text {
+  flex: 1;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--seal-teal);
+}
+
+.portal-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--seal-teal-dark);
+  letter-spacing: -0.01em;
+}
+
+.header-count {
+  text-align: center;
+  background: var(--seal-teal-dark);
+  color: var(--seal-cream);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  line-height: 1.1;
+}
+
+.header-count span#studentCount {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.header-count-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.8;
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.portal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  padding: 28px;
+  border: 1px solid rgba(28, 43, 40, 0.06);
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--seal-teal-dark);
+}
+
+.panel-hint {
+  margin: 0 0 20px;
+  font-size: 0.87rem;
+  color: var(--seal-slate);
+}
+
+/* ============================================
+   Form
+   ============================================ */
+.field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--seal-ink);
+}
+
+.field input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(28, 43, 40, 0.15);
+  background: var(--seal-cream);
+  color: var(--seal-ink);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--seal-teal);
+  box-shadow: 0 0 0 3px rgba(15, 110, 92, 0.18);
+}
+
+.field input.invalid {
+  border-color: var(--seal-error);
+}
+
+.field-error {
+  min-height: 16px;
+  font-size: 0.76rem;
+  color: var(--seal-error);
+  margin-top: 4px;
+}
+
+.field-status {
+  min-height: 20px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.field-status.success {
+  color: var(--seal-teal);
+}
+
+.field-status.error {
+  color: var(--seal-error);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--seal-teal);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: var(--seal-teal-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  border: none;
+  background: transparent;
+  color: var(--seal-slate);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px;
+}
+
+.btn-ghost:hover {
+  color: var(--seal-error);
+}
+
+/* ============================================
+   Student list
+   ============================================ */
+.list-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.list-panel-head h2 {
+  margin: 0;
+}
+
+.student-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--seal-sand);
+  border: 1px solid rgba(28, 43, 40, 0.06);
+  animation: cardIn 0.25s ease;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.student-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--seal-teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-info .student-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--seal-ink);
+}
+
+.student-info .student-meta {
+  font-size: 0.8rem;
+  color: var(--seal-slate);
+}
+
+.student-remove {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--seal-slate);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 6px;
+  border-radius: 50%;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.student-remove:hover {
+  color: var(--seal-error);
+  background: rgba(194, 59, 59, 0.1);
+}
+
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 48px 12px 24px;
+  color: var(--seal-slate);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.88rem;
+  max-width: 220px;
+}
+
+.empty-state.visible {
+  display: flex;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.portal-footer {
+  margin-top: 36px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--seal-slate);
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .student-card {
+    animation: none;
+  }
+}
